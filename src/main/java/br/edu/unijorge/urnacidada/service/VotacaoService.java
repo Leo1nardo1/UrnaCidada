@@ -226,6 +226,16 @@ public class VotacaoService {
         return Optional.ofNullable(sessaoAtual);
     }
 
+
+    /**
+     * Retorna o partido cujo número começa com o prefixo informado,
+     * restrito ao cargo atual. Usado para feedback imediato ao digitar.
+     */
+    public Optional<br.edu.unijorge.urnacidada.model.Partido> buscarPartidoPorPrefixo(String prefixo) {
+        validarSessaoAtiva();
+        return dadosSimulacao.buscarPartidoPorPrefixo(prefixo, getCargoAtual());
+    }
+
     // Cria o objeto Voto de acordo com a escolha pendente
     private Voto criarVotoPendente() {
 

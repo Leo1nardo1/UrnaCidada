@@ -1,6 +1,10 @@
 package br.edu.unijorge.urnacidada.controller;
 
 import br.edu.unijorge.urnacidada.model.Apuracao;
+import br.edu.unijorge.urnacidada.model.Partido;
+import java.util.Optional;
+import java.util.function.Function;
+
 import br.edu.unijorge.urnacidada.model.Candidato;
 import br.edu.unijorge.urnacidada.model.Cargo;
 import br.edu.unijorge.urnacidada.service.ApuracaoService;
@@ -58,6 +62,10 @@ public class UrnaController {
         telaInicial.setModoArmazenamento(apuracaoService.getOrigemDados());
         telaApuracao.setAcoes(this::abrirApuracao, this::exportarApuracao,
                 () -> exibirTela(TELA_INICIAL));
+        telaVotacao.setBuscaPartidoPorPrefixo(
+                prefixo -> votacaoService.estaEmAndamento()
+                        ? votacaoService.buscarPartidoPorPrefixo(prefixo)
+                        : Optional.empty());
         telaVotacao.setAcoes(this::processarNumero, this::prepararVotoBranco,
                 this::confirmarVoto, this::corrigirVoto, this::iniciarVotacao,
                 this::encerrarVotacaoManual);

@@ -23,6 +23,17 @@ class TeclaUrna extends JButton {
         setOpaque(false);
         setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
     }
+    /**
+     * Trava a tecla em um tamanho exato. Os gerenciadores de layout nunca a
+     * esticam nem a encolhem, não importa o tamanho da janela.
+     */
+    TeclaUrna comTamanho(int largura, int altura) {
+        Dimension d = new Dimension(largura, altura);
+        setPreferredSize(d);
+        setMinimumSize(d);
+        setMaximumSize(d);
+        return this;
+    }
 
     @Override
     protected void paintComponent(Graphics g) {
@@ -58,7 +69,7 @@ class TeclaUrna extends JButton {
 
         if (pontoTatil) {
             // O número 5 da urna real tem um ponto em relevo para orientação tátil.
-            g2.fillOval(largura / 2 - 3, deslocamento + altura - 13, 6, 6);
+            g2.fillOval(largura / 2 - 3, deslocamento + altura - 10, 6, 6);
         }
         g2.dispose();
     }

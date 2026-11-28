@@ -157,4 +157,19 @@ public class DadosSimulacao {
             }
         }
     }
+
+    /**
+     * Retorna o partido cujo número começa com o prefixo informado.
+     * Usado para mostrar o partido assim que os dois primeiros dígitos são digitados.
+     */
+    public Optional<Partido> buscarPartidoPorPrefixo(String prefixo, Cargo cargo) {
+        if (prefixo == null || prefixo.isBlank()) {
+            return Optional.empty();
+        }
+        // Para cargo majoritário o número do partido É o número do candidato (2 dígitos)
+        // Para cargo proporcional os 2 primeiros dígitos identificam o partido
+        return partidos.stream()
+                .filter(partido -> partido.getNumero().startsWith(prefixo))
+                .findFirst();
+    }
 }

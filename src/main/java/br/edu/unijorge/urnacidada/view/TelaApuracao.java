@@ -215,12 +215,90 @@ public class TelaApuracao extends JPanel {
                 lista.add(criarLinha(resultado, linha, maiorVoto));
                 lista.add(Box.createVerticalStrut(12));
             }
+
+            // ── Separador antes das barras de branco/nulo ──────────────────
+            if (resultado.totalVotos() > 0) {
+                JSeparator sep = new JSeparator();
+                sep.setAlignmentX(Component.LEFT_ALIGNMENT);
+                sep.setMaximumSize(new Dimension(Integer.MAX_VALUE, 1));
+                lista.add(Box.createVerticalStrut(6));
+                lista.add(sep);
+                lista.add(Box.createVerticalStrut(10));
+                lista.add(criarBarraBrancosNulos(resultado));
+                lista.add(Box.createVerticalStrut(8));
+            }
+
             lista.add(Box.createVerticalGlue());
 
             JPanel envoltorio = new JPanel(new BorderLayout());
             envoltorio.setOpaque(false);
             envoltorio.add(lista, BorderLayout.NORTH);
             return envoltorio;
+        }
+
+        /** Painel horizontal com barras lado a lado para Brancos e Nulos. */
+        private JPanel criarBarraBrancosNulos(ResultadoCargo resultado) {
+            JPanel painel = new JPanel(new GridLayout(1, 2, 12, 0));
+            painel.setOpaque(false);
+            painel.setAlignmentX(Component.LEFT_ALIGNMENT);
+            painel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 56));
+
+            painel.add(criarColunaEspecial(
+                    "BRANCOS", resultado.brancos(),
+                    resultado.percentualDoTotal(resultado.brancos()),
+                    new Color(0xE8, 0xE9, 0xEB),
+                    new Color(0x6B, 0x72, 0x80)));
+
+            painel.add(criarColunaEspecial(
+                    "NULOS", resultado.nulos(),
+                    resultado.percentualDoTotal(resultado.nulos()),
+                    new Color(0xFD, 0xED, 0xED),
+                    new Color(0xC0, 0x39, 0x2B)));
+            return painel;
+        }
+
+        private JPanel criarColunaEspecial(String rotulo, int votos, double pct,
+                                           Color corFundo, Color corBarra) {
+            JPanel col = new JPanel();
+            col.setLayout(new BoxLayout(col, BoxLayout.Y_AXIS));
+            col.setOpaque(false);
+            col.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+            JLabel cabecalho = new JLabel(
+                    "<html><b>" + rotulo + "</b>  <span style=\'color:#5C6269\'>"
+                    + votos + " voto" + (votos == 1 ? "" : "s") + "  &middot;  "
+                    + String.format(PT_BR, "%.1f", pct) + "%</span></html>");
+            cabecalho.setFont(EstiloUrna.fonte(Font.PLAIN, 13f));
+            cabecalho.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+            // Barra com cor própria
+            JComponent barra = new JComponent() {
+                {
+                    setOpaque(false);
+                    setPreferredSize(new Dimension(100, 14));
+                    setMaximumSize(new Dimension(Integer.MAX_VALUE, 14));
+                    setAlignmentX(LEFT_ALIGNMENT);
+                }
+                @Override
+                protected void paintComponent(Graphics g) {
+                    Graphics2D g2 = (Graphics2D) g.create();
+                    g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                    int h = getHeight();
+                    g2.setColor(corFundo);
+                    g2.fillRoundRect(0, 0, getWidth(), h, h, h);
+                    int larg = (int) Math.round(getWidth() * Math.min(1.0, pct / 100.0));
+                    if (larg > 0) {
+                        g2.setColor(corBarra);
+                        g2.fillRoundRect(0, 0, Math.max(larg, h), h, h, h);
+                    }
+                    g2.dispose();
+                }
+            };
+
+            col.add(cabecalho);
+            col.add(Box.createVerticalStrut(4));
+            col.add(barra);
+            return col;
         }
 
         private JPanel criarLinha(ResultadoCargo resultado, ResultadoCandidato linha, int maiorVoto) {
