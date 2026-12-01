@@ -24,7 +24,7 @@ import java.util.function.Function;
  * Mudanças desta versão:
  *  • Botões do teclado (BRANCO/CORRIGE/CONFIRMA) têm tamanho fixo —
  *    não esticam com a janela.
- *  • Senha "9999999" (7 noves) exigida para encerrar a votação.
+ *  • Senha "999999" (6 noves) exigida para encerrar a votação.
  *  • Foto e campo "nome" só aparecem depois que o número completo é digitado.
  *  • Ao digitar os 2 primeiros dígitos (partido), o campo "Partido" já é preenchido.
  */
