@@ -28,3 +28,10 @@ src/main/java/br/edu/unijorge/urnacidada/
 ├── repository/   # Classes de persistência (Memória Local e Firestore)
 ├── service/      # Regras de negócio (Votação, Apuração, Exportação)
 └── view/         # Telas do sistema (Swing)
+```
+## Integrantes
+- Leonardo de Carvalho Ferreira de Jesus
+- Anthony Lima Santiago de Almeida
+- Davi de Melo Souza
+- Diego Oliveira Ferreira
+TURMA B
